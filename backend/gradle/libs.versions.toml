@@ -1,8 +1,8 @@
 
 [versions]
-kotlin-version = "2.4.21"
+kotlin-version = "2.5.0"
 kotlinx-html-version = "0.12.0"
-ktor-version = "3.6.1"
+ktor-version = "3.6.2"
 logback-version = "1.6.8"
 flyway-version = "13.13.0"
 ajalt-clikt-version = "5.2.1"
@@ -11,7 +11,7 @@ zaxxer-hikari-version = "7.1.0"
 ben-manes-caffeine-version = "3.3.1"
 testcontainers-version = "1.21.4"
 postgresql-driver-version = "42.7.15"
-ktlint-version = "14.2.0"
+ktlint-version = "15.0.0"
 netty-version = "4.2.21.Final"
 
 [libraries]
