@@ -5,7 +5,7 @@
 # -----------------------------------------------------------------------------
 
 # JavaScript build
-FROM dhi.io/node:26-alpine3.24-dev@sha256:a0b6cf831b188e2a756f8632d605e9368c7f201c8cd2e5b44252f07daf562eca AS js-base
+FROM dhi.io/node:26-alpine3.24-dev@sha256:a0b9ca7f7058e57489db36e9125b91b45a6e06084e1403417586cff4651a7810 AS js-base
 WORKDIR /tmp/regelrett
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -22,7 +22,7 @@ ENV NODE_ENV=production
 RUN pnpm build
 
 # Kotlin build
-FROM dhi.io/gradle:9-jdk25-alpine3.23-dev@sha256:01243b41b7889f5a26cff542d89281de998c51be76520896412e6f8186e46330 AS kt-builder
+FROM dhi.io/gradle:9-jdk25-alpine3.23-dev@sha256:5739c4a470112e0efdf508c2e3580894645c80e18d1e4f7640722a4630839e3f AS kt-builder
 WORKDIR /tmp/regelrett/backend
 COPY backend/src ./src
 COPY backend/build.gradle.kts backend/settings.gradle.kts backend/gradle.properties backend/gradlew backend/gradlew.bat ./
@@ -39,7 +39,7 @@ RUN --mount=type=cache,id=gradle,target=/home/gradle/.gradle \
     install -m 0644 ../conf/sample.yaml /tmp/runtime-root/etc/regelrett/regelrett.yaml
 
 # OpenTelemetry agent
-FROM otel/autoinstrumentation-java:2.34.0-1@sha256:9e32040d5521bc5771c1290e7757131f7f4032fb3ecdece37781a5f118d4ae64 AS otel-agent
+FROM otel/autoinstrumentation-java:2.34.0-2@sha256:6272bee5e263ef2afbed5836b7e34aa21d85061f8c9c8c54006f469f2d907583 AS otel-agent
 
 # -----------------------------------------------------------------------------
 # Runtime image
