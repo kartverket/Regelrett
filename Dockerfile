@@ -5,7 +5,7 @@
 # -----------------------------------------------------------------------------
 
 # JavaScript build
-FROM dhi.io/node:26-alpine3.24-dev@sha256:a0b9ca7f7058e57489db36e9125b91b45a6e06084e1403417586cff4651a7810 AS js-base
+FROM dhi.io/node:26-alpine3.24-dev@sha256:a85e143e508486f797406bb1a9b9f92cfcccfc119d6d2ec1208467642e82561e AS js-base
 WORKDIR /tmp/regelrett
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -22,7 +22,7 @@ ENV NODE_ENV=production
 RUN pnpm build
 
 # Kotlin build
-FROM dhi.io/gradle:9-jdk25-alpine3.23-dev@sha256:5739c4a470112e0efdf508c2e3580894645c80e18d1e4f7640722a4630839e3f AS kt-builder
+FROM dhi.io/gradle:9-jdk25-alpine3.23-dev@sha256:444bda77310dff0719b88a45ec627dd052b8d181dc9b880614d974c4d60244b3 AS kt-builder
 WORKDIR /tmp/regelrett/backend
 COPY backend/src ./src
 COPY backend/build.gradle.kts backend/settings.gradle.kts backend/gradle.properties backend/gradlew backend/gradlew.bat ./
