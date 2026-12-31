@@ -5,7 +5,7 @@
 # -----------------------------------------------------------------------------
 
 # JavaScript build
-FROM dhi.io/node:26-alpine3.24-dev@sha256:a0b9ca7f7058e57489db36e9125b91b45a6e06084e1403417586cff4651a7810 AS js-base
+FROM dhi.io/node:26-alpine3.24-dev@sha256:99a868ce17953832efc8a26d4edb947ea1069d34f9cfeb5f4601cdf472b9bc5f AS js-base
 WORKDIR /tmp/regelrett
 ENV PNPM_HOME="/pnpm"
 ENV PATH="$PNPM_HOME:$PATH"
@@ -22,7 +22,7 @@ ENV NODE_ENV=production
 RUN pnpm build
 
 # Kotlin build
-FROM dhi.io/gradle:9-jdk25-alpine3.23-dev@sha256:5739c4a470112e0efdf508c2e3580894645c80e18d1e4f7640722a4630839e3f AS kt-builder
+FROM dhi.io/gradle:9-jdk25-alpine3.23-dev@sha256:d615699a04c34c028313708939096f3317d6343d5172b1020fb966007eea5ae8 AS kt-builder
 WORKDIR /tmp/regelrett/backend
 COPY backend/src ./src
 COPY backend/build.gradle.kts backend/settings.gradle.kts backend/gradle.properties backend/gradlew backend/gradlew.bat ./
@@ -44,7 +44,7 @@ FROM otel/autoinstrumentation-java:2.34.0-2@sha256:6272bee5e263ef2afbed5836b7e34
 # -----------------------------------------------------------------------------
 # Runtime image
 # -----------------------------------------------------------------------------
-FROM dhi.io/eclipse-temurin:25-alpine3.24@sha256:c7d9c7caa81a80a830898429dae15527e0df9c7e45ee24400e4ab46cad9b3dd5
+FROM dhi.io/eclipse-temurin:25-alpine3.24@sha256:e2566acd4d0cf29dcb6a29cff2045d1b6a15e7861f9fc8a0c645ac656220f0c3
 
 ARG RR_UID="472"
 ARG RR_GID="0"
